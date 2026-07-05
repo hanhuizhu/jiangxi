@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一条赣江 四个时代 — 江西历史地理人文</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: #f5f0e8;
+    color: #2c2416;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(160deg, #1a1a2e 0%, #16213e 40%, #0f3460 70%, #1a1a2e 100%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(255,215,0,0.08) 0%, transparent 60%);
+  }
+
+  .hero-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(255,215,0,0.3);
+    border-radius: 50%;
+    animation: float-up linear infinite;
+  }
+
+  @keyframes float-up {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+
+  .hero h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 0.15em;
+    z-index: 1;
+    line-height: 1.3;
+  }
+
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, #f6d365, #fda085);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero .sub {
+    z-index: 1;
+    margin-top: 1.5rem;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+    letter-spacing: 0.5em;
+  }
+
+  .hero .scroll-hint {
+    z-index: 1;
+    position: absolute;
+    bottom: 2rem;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  /* ===== RIVER INTRO ===== */
+  .river-intro {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 5rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .river-intro::before {
+    content: '赣';
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12rem;
+    font-weight: 900;
+    color: rgba(44, 36, 22, 0.04);
+    font-family: 'Noto Serif SC', serif;
+    pointer-events: none;
+  }
+
+  .river-intro h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #2c2416;
+    margin-bottom: 1.5rem;
+  }
+
+  .river-intro p {
+    font-size: 1.05rem;
+    color: #5a4a32;
+    margin-bottom: 1rem;
+    text-align: left;
+    text-indent: 2em;
+  }
+
+  .river-intro .quote {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.3rem;
+    color: #8b6914;
+    padding: 2rem 0;
+    text-indent: 0;
+    text-align: center;
+    border-top: 1px solid rgba(139,105,20,0.2);
+    border-bottom: 1px solid rgba(139,105,20,0.2);
+    margin: 2rem 0;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline-section {
+    position: relative;
+    padding: 3rem 0;
+  }
+
+  .timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, #1a1a2e, #8b6914, #c0392b, #2980b9, #16a085);
+    transform: translateX(-50%);
+  }
+
+  .era {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    display: flex;
+    align-items: stretch;
+  }
+
+  .era:nth-child(odd) { flex-direction: row-reverse; }
+
+  .era-content {
+    width: 45%;
+    padding: 2.5rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    position: relative;
+  }
+
+  .era-marker {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 0 0 4px #f5f0e8, 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .era-spacer { width: 10%; }
+
+  .era .era-number {
+    display: inline-block;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0.12;
+    position: absolute;
+    top: 0.5rem;
+    right: 1.5rem;
+  }
+
+  .era-period {
+    display: inline-block;
+    padding: 0.2rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+  }
+
+  .era h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    color: #2c2416;
+  }
+
+  .era h4 {
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: #8b6914;
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.1em;
+  }
+
+  .era p {
+    font-size: 0.95rem;
+    color: #5a4a32;
+    margin-bottom: 0.8rem;
+    text-indent: 2em;
+    line-height: 2;
+  }
+
+  .era-tag {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 3px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-right: 0.4rem;
+    margin-top: 0.5rem;
+  }
+
+  /* Era-specific colors */
+  .era-weijin .era-marker { background: #1a1a2e; }
+  .era-weijin .era-period { background: #1a1a2e; color: #fff; }
+  .era-weijin .era-tag { background: rgba(26,26,46,0.1); color: #1a1a2e; }
+  .era-weijin .era-content { border-left: 4px solid #1a1a2e; }
+  .era:nth-child(odd).era-weijin .era-content { border-left: none; border-right: 4px solid #1a1a2e; }
+
+  .era-suitang .era-marker { background: #8b6914; }
+  .era-suitang .era-period { background: #8b6914; color: #fff; }
+  .era-suitang .era-tag { background: rgba(139,105,20,0.1); color: #8b6914; }
+  .era-suitang .era-content { border-left: 4px solid #8b6914; }
+  .era:nth-child(odd).era-suitang .era-content { border-left: none; border-right: 4px solid #8b6914; }
+
+  .era-song .era-marker { background: #c0392b; }
+  .era-song .era-period { background: #c0392b; color: #fff; }
+  .era-song .era-tag { background: rgba(192,57,43,0.1); color: #c0392b; }
+  .era-song .era-content { border-left: 4px solid #c0392b; }
+  .era:nth-child(odd).era-song .era-content { border-left: none; border-right: 4px solid #c0392b; }
+
+  .era-mingqing .era-marker { background: #2980b9; }
+  .era-mingqing .era-period { background: #2980b9; color: #fff; }
+  .era-mingqing .era-tag { background: rgba(41,128,185,0.1); color: #2980b9; }
+  .era-mingqing .era-content { border-left: 4px solid #2980b9; }
+  .era:nth-child(odd).era-mingqing .era-content { border-left: none; border-right: 4px solid #2980b9; }
+
+  .era-jingdezhen .era-marker { background: #16a085; }
+  .era-jingdezhen .era-period { background: #16a085; color: #fff; }
+  .era-jingdezhen .era-tag { background: rgba(22,160,133,0.1); color: #16a085; }
+  .era-jingdezhen .era-content { border-left: 4px solid #16a085; }
+  .era:nth-child(odd).era-jingdezhen .era-content { border-left: none; border-right: 4px solid #16a085; }
+
+  /* ===== CITY CARDS ===== */
+  .city-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .city-section h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .city-section > p {
+    text-align: center;
+    color: #8b6914;
+    margin-bottom: 3rem;
+    font-size: 0.95rem;
+  }
+
+  .city-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .city-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .city-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  }
+
+  .city-card-header {
+    padding: 1.8rem 1.8rem 1.2rem;
+    color: #fff;
+    position: relative;
+  }
+
+  .city-card-header h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+
+  .city-card-header .city-era {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin-top: 0.3rem;
+  }
+
+  .city-card-body {
+    padding: 1.2rem 1.8rem 1.8rem;
+  }
+
+  .city-card-body p {
+    font-size: 0.92rem;
+    color: #5a4a32;
+    margin-bottom: 0.6rem;
+    text-indent: 2em;
+    line-height: 1.9;
+  }
+
+  .city-card-body .figure {
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    margin: 0.1rem 0.1rem;
+    border-radius: 3px;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  .card-jiujiang .city-card-header { background: linear-gradient(135deg, #1a1a2e, #37306b); }
+  .card-jiujiang .figure { background: rgba(26,26,46,0.08); color: #1a1a2e; }
+
+  .card-nanchang .city-card-header { background: linear-gradient(135deg, #8b6914, #b8860b); }
+  .card-nanchang .figure { background: rgba(139,105,20,0.08); color: #8b6914; }
+
+  .card-jian .city-card-header { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+  .card-jian .figure { background: rgba(192,57,43,0.08); color: #c0392b; }
+
+  .card-fuzhou .city-card-header { background: linear-gradient(135deg, #c0392b, #d35400); }
+  .card-fuzhou .figure { background: rgba(192,57,43,0.08); color: #c0392b; }
+
+  .card-ganzhou .city-card-header { background: linear-gradient(135deg, #2980b9, #3498db); }
+  .card-ganzhou .figure { background: rgba(41,128,185,0.08); color: #2980b9; }
+
+  .card-jingdezhen .city-card-header { background: linear-gradient(135deg, #16a085, #1abc9c); }
+  .card-jingdezhen .figure { background: rgba(22,160,133,0.08); color: #16a085; }
+
+  /* ===== NUMBERS ===== */
+  .numbers-section {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: #fff;
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+
+  .numbers-section h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .numbers-section > p {
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 3rem;
+    font-size: 0.95rem;
+  }
+
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .number-item .num {
+    font-size: 3rem;
+    font-weight: 900;
+    font-family: 'Noto Serif SC', serif;
+    background: linear-gradient(135deg, #f6d365, #fda085);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .number-item .label {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.6);
+    margin-top: 0.3rem;
+  }
+
+  /* ===== SOUTH MAP SECTION ===== */
+  .south-section {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+
+  .south-section h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .south-section p {
+    text-align: left;
+    text-indent: 2em;
+    font-size: 1rem;
+    color: #5a4a32;
+    margin-bottom: 0.8rem;
+    line-height: 2;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    font-size: 0.85rem;
+    color: rgba(44,36,22,0.4);
+    border-top: 1px solid rgba(44,36,22,0.08);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 800px) {
+    .timeline-line { display: none; }
+    .era { flex-direction: column !important; padding: 2rem 1rem; }
+    .era-content { width: 100%; border-left: 4px solid !important; border-right: none !important; }
+    .era-marker { display: none; }
+    .era-spacer { display: none; }
+    .era .era-number { right: 1rem; font-size: 2.5rem; }
+    .city-grid { grid-template-columns: 1fr; }
+    .hero h1 { letter-spacing: 0.08em; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-particles" id="particles"></div>
+  <h1>
+    <span class="highlight">一条赣江</span><br>
+    四个时代
+  </h1>
+  <p class="sub">江西的开发史 · 一部中国经济南移的微缩版</p>
+  <p class="scroll-hint">向下滚动</p>
+</section>
+
+<!-- ===== INTRO ===== -->
+<section class="river-intro">
+  <p>赣江发源于赣闽交界武夷山脉，自南向北流经江西全境，汇入鄱阳湖，再入长江。干流全长 766 公里，是长江八大支流之一，也是江西当之无愧的"母亲河"。</p>
+  <p>江西这个名字，源于唐代的"江南西道"，意思就是江南的西部。这一地域概念从唐代定型，一千多年来几乎没有变化——这在全国是极罕见的。</p>
+  <p class="quote">一条赣江，由北往南，串联起四个不同的历史时代。</p>
+  <p>越靠北越早被开发，越往南越晚开化。沿着赣江从北走到南，就是从最早被中原文明覆盖的平原，走到宋代文化最炸裂的高峰，再走到客家文化和矿产资源的南方门户。一条江，两个端点，一千年的时光落差。</p>
+</section>
+
+<!-- ===== TIMELINE ===== -->
+<section class="timeline-section">
+  <div class="timeline-line"></div>
+
+  <!-- Era 1: 九江魏晋 -->
+  <div class="era era-weijin">
+    <div class="era-content">
+      <div class="era-number">一</div>
+      <span class="era-period">魏晋南北朝 · 3–6 世纪</span>
+      <h3>九江</h3>
+      <h4>江西的门 — 中原人过长江的第一站</h4>
+      <p>永嘉之乱后，中原士族衣冠南渡。长江以北是战场，江南是生路。而九江，就是过了长江后的第一站。</p>
+      <p>九江古称浔阳、江州，地处长江与赣江的交汇点。中原人沿南阳—襄阳—荆州这条南北通道南下，到江陵一过长江，沿江东下，第一座像样的城就是九江。曹操在赤壁之战后撤军，也是经九江退回北方——这里是长江中游的锁钥。</p>
+      <p>东晋时，陶渊明隐居在九江的柴桑。"采菊东篱下，悠然见南山"——南山就是庐山。庐山在九江的意义不止是风景：东晋慧远在庐山建东林寺，创立净土宗，使庐山成为南方佛教中心之一，与北方的佛教传播形成对话。</p>
+      <p>到了南唐，庐山脚下办起了白鹿洞书院——南唐"庐山国学"，这是中国最早的国立书院之一。朱熹在南宋时重修白鹿洞书院，定学规、立教法，使它成为"天下四大书院"之首，也奠定了此后八百年的教育范式。</p>
+      <span class="era-tag">📖 白鹿洞书院</span>
+      <span class="era-tag">🏛 东林寺</span>
+      <span class="era-tag">🌾 陶渊明</span>
+      <span class="era-tag">⚔️ 赤壁之战前线</span>
+    </div>
+    <div class="era-spacer"></div>
+    <div class="era-marker">九</div>
+  </div>
+
+  <!-- Era 2: 南昌隋唐 -->
+  <div class="era era-suitang">
+    <div class="era-content">
+      <div class="era-number">二</div>
+      <span class="era-period">隋唐 · 7–10 世纪</span>
+      <h3>南昌</h3>
+      <h4>江西的脑袋 — 江南西道的治所</h4>
+      <p>隋朝开凿大运河，连通了长江与黄河。唐朝在此基础上构建了全国水运网络，而南昌（洪州）正是赣江—长江—运河体系中的关键节点。</p>
+      <p>唐太宗贞观年间，全国分为十道。江西属于"江南道"，后分属"江南西道"——江西的省名正是由此而来。南昌作为江南西道的治所，是整个江西地区的政治、经济、文化中心。</p>
+      <p>王勃的《滕王阁序》写于公元 675 年（唐高宗上元二年）。"豫章故郡，洪都新府。星分翼轸，地接衡庐。襟三江而带五湖，控蛮荆而引瓯越。"——寥寥数语，把南昌的地理格局说透了。滕王阁建在南昌不是偶然，它是赣江下游最大的城市，是南北水运的枢纽。</p>
+      <p>唐代江西的农业也有大发展。鄱阳湖平原成为重要的粮食产区，"江淮以南，皆仰给焉"。洪州的造船业在唐代极盛，能造大型楼船和漕船。江西的茶叶产量在唐代已居全国前列，白居易《琵琶行》中"商人重利轻别离，前月浮梁买茶去"——浮梁（今属景德镇）是唐代最大的茶叶集散地。</p>
+      <span class="era-tag">🏙 江南西道治所</span>
+      <span class="era-tag">📜 滕王阁序</span>
+      <span class="era-tag">🚢 洪州造船</span>
+      <span class="era-tag">🍵 浮梁茶市</span>
+    </div>
+    <div class="era-spacer"></div>
+    <div class="era-marker">南</div>
+  </div>
+
+  <!-- Era 3: 吉安抚州 宋代 -->
+  <div class="era era-song">
+    <div class="era-content">
+      <div class="era-number">三</div>
+      <span class="era-period">宋代 · 10–13 世纪</span>
+      <h3>吉安 · 抚州</h3>
+      <h4>江西的魂 — 中国文化的顶峰</h4>
+      <p>两宋是江西历史上最炸裂的一段。如果唐宋八大家有五家是江西人（欧阳修、曾巩、王安石、晏殊、苏轼算四川但不妨碍、还有后来的黄庭坚），北宋的政坛文坛几乎就是江西人的内阁。</p>
+      <p><strong>吉安（庐陵）：</strong>出了欧阳修、文天祥、杨万里、胡铨。欧阳修是北宋文坛领袖，一代文宗，苏轼、曾巩、王安石都出于他的门下。文天祥"人生自古谁无死，留取丹心照汗青"，是中国士大夫精神最后的绝唱。杨万里"小荷才露尖尖角，早有蜻蜓立上头"——这些诗句流淌在一代代中国人的血液里。</p>
+      <p><strong>抚州：</strong>出了王安石、晏殊、曾巩。王安石变法是中国历史上最激进的改革之一，其影响跨越千年。晏殊"无可奈何花落去，似曾相识燕归来"，晏几道"落花人独立，微雨燕双飞"——晏氏父子在北宋词坛的地位无人能撼。曾巩文章严谨醇厚，位列唐宋八大家。</p>
+      <p>为什么是宋代？为什么是江西？四个条件同时到位：<strong>吉泰盆地的粮仓</strong>提供了经济基础；<strong>赣江水路</strong>完善了交通网络；<strong>刻书业</strong>的高度发达让知识传播成本大幅降低；最重要的是——宋代对南方人彻底开放了<strong>科举</strong>通道。北方门阀在唐代垄断了官僚体系，到了宋代，"取士不问家世"的制度让文化积累丰厚的江西士人得以井喷。</p>
+      <p>数据显示了这一点：明代吉安府进士 994 人，全国任何一府都达不到这个数字。江西在宋代和明代贡献了全国最多的进士、宰相和文学家。</p>
+      <span class="era-tag">📚 唐宋八大家占五</span>
+      <span class="era-tag">🏆 吉安992进士</span>
+      <span class="era-tag">🖨 刻书业中心</span>
+      <span class="era-tag">🀄 吉泰粮仓</span>
+    </div>
+    <div class="era-spacer"></div>
+    <div class="era-marker">吉</div>
+  </div>
+
+  <!-- Era 4: 赣州明清 -->
+  <div class="era era-mingqing">
+    <div class="era-content">
+      <div class="era-number">四</div>
+      <span class="era-period">明清 · 14–19 世纪</span>
+      <h3>赣州</h3>
+      <h4>江西的脚 — 客家与钨矿</h4>
+      <p>赣州是赣江的源头。章江与贡江在赣州城北汇合，从此始称赣江——"赣"字本身就是"章""贡"二字合成的。</p>
+      <p>赣州也是梅关古道的起点。翻过大庾岭就是广东南雄，沿着浈江而下就进入珠江流域。这条"赣江—梅关—珠江"通道，是唐宋以来南北贸易的大动脉之一。唐代张九龄开凿梅关古道后，中原的丝绸、茶叶、瓷器经此运往岭南和海外，岭南的海盐、香料、珠宝则经此北上。</p>
+      <p>明清时期虽然实行海禁，但广州一口通商反而让这条内陆贸易通道更加繁忙。南北货物必须在广州集散后经梅关古道进入江西再转运全国——赣州作为这条链路上的关键节点，商业高度繁荣。</p>
+      <p>赣州还是客家人的大本营。客家人从中原南迁，赣州是他们离开中原后的第一站——"客家摇篮"之称由此而来。赣南的围屋是客家建筑的经典形制，兼具防御与居住功能，是移民社会的物质投射。客家话、客家山歌、客家菜（酿豆腐、盐焗鸡、梅菜扣肉）都从这里随客家人传播到闽西、粤东乃至海外。</p>
+      <p>近代，赣州大余县的钨矿储量居世界前列，被称为"世界钨都"。抗日战争的"钨砂外交"——中国用钨砂换取盟军军备——背后就是赣南的矿脉。赣南苏区也是中央革命根据地的核心区域，瑞金是中华苏维埃共和国临时中央政府所在地。</p>
+      <span class="era-tag">🏔 梅关古道</span>
+      <span class="era-tag">🏠 客家围屋</span>
+      <span class="era-tag">⛏ 世界钨都</span>
+      <span class="era-tag">⭐ 红色故都瑞金</span>
+    </div>
+    <div class="era-spacer"></div>
+    <div class="era-marker">赣</div>
+  </div>
+
+  <!-- Era 5: 景德镇（特殊） -->
+  <div class="era era-jingdezhen">
+    <div class="era-content">
+      <div class="era-number">+</div>
+      <span class="era-period">宋元明清 · 10–19 世纪</span>
+      <h3>景德镇</h3>
+      <h4>江西伸出去摸世界的手</h4>
+      <p>景德镇不在赣江主干线上——它位于昌江畔，经鄱阳湖与赣江连接，算是赣江水系的"支流故事"。但它对江西的意义太大了，不得不单独来说。</p>
+      <p>宋真宗景德元年（1004年），昌南镇因产青白瓷而被赐名"景德镇"，沿用至今一千年没改过名。元朝在景德镇设立浮梁瓷局，这是中国历史上第一个官办瓷器管理机构。明朝设御窑厂，集天下最优秀的工匠于一地，烧制出永宣青花、成化斗彩、嘉靖五彩——每一件都是世界级博物馆的镇馆之宝。</p>
+      <p>青花瓷通过"海上丝绸之路"远销欧洲、中东、东南亚。16-18 世纪，景德镇的瓷器是全球化贸易的硬通货——比丝绸更耐用、比香料更艺术。欧洲王公贵族以拥有景德镇瓷器为身份象征，奥古斯都大帝甚至用一队龙骑兵换了一批青花瓷。</p>
+      <p>景德镇的独特之处在于：它是江西另一种力量的象征——不靠科举、不靠政治，而是靠<strong>手工业 + 国际贸易</strong>在世界史上留下印记。一座小城，以一业之力撬动了全球的艺术审美和贸易格局。</p>
+      <span class="era-tag">🏺 世界瓷都</span>
+      <span class="era-tag">🚢 海上丝绸之路</span>
+      <span class="era-tag">🏛 御窑厂</span>
+      <span class="era-tag">🌏 全球贸易</span>
+    </div>
+    <div class="era-spacer"></div>
+    <div class="era-marker">瓷</div>
+  </div>
+
+</section>
+
+<!-- ===== CITY CARDS ===== -->
+<section class="city-section">
+  <h2>江西的城市</h2>
+  <p>每个城市都有自己的时代烙印</p>
+
+  <div class="city-grid">
+    <div class="city-card card-jiujiang">
+      <div class="city-card-header">
+        <h3>九江</h3>
+        <div class="city-era">魏晋 · 江西的门</div>
+      </div>
+      <div class="city-card-body">
+        <p>古称浔阳、江州，长江与赣江的交汇点。陶渊明的故乡，白鹿洞书院所在地，庐山脚下。</p>
+        <p>九江的兴衰与长江水运直接绑定——从魏晋到近代，它一直是江西面向北方的门户。近代开埠后，九江是长江中游最早开放的商埠之一，英租界、海关、洋行在此落地。九江的码头文化影响了整个江西的近代化进程。</p>
+        <p>
+          <span class="figure">陶渊明</span>
+          <span class="figure">朱熹</span>
+          <span class="figure">慧远</span>
+          <span class="figure">白居易</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="city-card card-nanchang">
+      <div class="city-card-header">
+        <h3>南昌</h3>
+        <div class="city-era">隋唐 · 江西的脑袋</div>
+      </div>
+      <div class="city-card-body">
+        <p>滕王阁的所在地，江南西道的治所，一千年来一直是江西的政治中心。赣江穿城而过，水运带来了商业繁荣和文化汇聚。</p>
+        <p>八一南昌起义让这座城市在中国近代史上写下了浓重的一笔。如今的南昌，依然是江西的政治、经济、文化、教育中心——正如它在隋唐时期确立的地位一样，一千五百年没有动摇。</p>
+        <p>
+          <span class="figure">王勃</span>
+          <span class="figure">八大山人</span>
+          <span class="figure">王阳明</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="city-card card-jian">
+      <div class="city-card-header">
+        <h3>吉安</h3>
+        <div class="city-era">宋代 · 江西的魂</div>
+      </div>
+      <div class="city-card-body">
+        <p>古称庐陵、吉州。北宋文坛领袖欧阳修的故乡，文天祥的故里。明代全国进士最多的府——994 人。</p>
+        <p>吉安在宋代能达到文化巅峰，靠的是吉泰盆地的农业基础——"江西粮仓"之称。吉州窑的宋瓷（木叶天目盏、玳瑁盏）也是吉安的一张名片，现藏于日本东京国立博物馆的吉州窑茶盏被视为国宝。</p>
+        <p>
+          <span class="figure">欧阳修</span>
+          <span class="figure">文天祥</span>
+          <span class="figure">杨万里</span>
+          <span class="figure">胡铨</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="city-card card-fuzhou">
+      <div class="city-card-header">
+        <h3>抚州</h3>
+        <div class="city-era">宋代 · 才子之乡</div>
+      </div>
+      <div class="city-card-body">
+        <p>王安石的故乡，晏殊、晏几道父子的故里，曾巩的家乡。唐宋八大家中抚州贡献了三位。戏剧家汤显祖也是抚州人。</p>
+        <p>抚州自古号称"才子之乡"。临川文化的核心就是科举和教育——"临川出才子"不是一句空话，在今天抚州仍然保留着浓厚的教育传统。</p>
+        <p>
+          <span class="figure">王安石</span>
+          <span class="figure">晏殊</span>
+          <span class="figure">曾巩</span>
+          <span class="figure">汤显祖</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="city-card card-ganzhou">
+      <div class="city-card-header">
+        <h3>赣州</h3>
+        <div class="city-era">明清 · 江西的脚</div>
+      </div>
+      <div class="city-card-body">
+        <p>赣江的源头，章江与贡江在此汇合。梅关古道的北端，"客家摇篮"。世界钨都。中华苏维埃共和国诞生地。</p>
+        <p>赣州的古城墙至今保存完好，宋代古城墙是江南现存规模最大的砖城墙。赣州城下还有至今仍在使用的宋代地下排水系统——"福寿沟"，是一千年前城市规划的杰作。赣州是中国唯一拥有两条不同水系（赣江与珠江流域）通道的城市——赣江向北、梅关向南。</p>
+        <p>
+          <span class="figure">辛弃疾</span>
+          <span class="figure">苏轼</span>
+          <span class="figure">周敦颐</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="city-card card-jingdezhen">
+      <div class="city-card-header">
+        <h3>景德镇</h3>
+        <div class="city-era">宋元明清 · 世界瓷都</div>
+      </div>
+      <div class="city-card-body">
+        <p>一千年没有改过名的城市。青花瓷、玲珑瓷、粉彩瓷、颜色釉——四大名瓷从这里走向世界。御窑厂遗址是 24 小时不间断烧造了五百年的官窑。</p>
+        <p>在英语中，"china"既是中国也是瓷器。而在漫长的历史上，"瓷器"在世界上的代名词就是"景德镇"。17 世纪荷兰东印度公司每年从景德镇运走的瓷器超过 20 万件。今天的景德镇正在经历一场"复兴"——数以千计的年轻陶艺家从全国各地来到这里，在旧瓷厂改造的工作室里做新的东西。</p>
+        <p>
+          <span class="figure">青白瓷</span>
+          <span class="figure">元青花</span>
+          <span class="figure">明斗彩</span>
+          <span class="figure">清粉彩</span>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== NUMBERS ===== -->
+<section class="numbers-section">
+  <h2>江西 · 数字印象</h2>
+  <p>一条赣江背后的数据</p>
+  <div class="numbers-grid">
+    <div class="number-item">
+      <div class="num">766</div>
+      <div class="label">赣江全长（公里）</div>
+    </div>
+    <div class="number-item">
+      <div class="num">1,000+</div>
+      <div class="label">唐宋八大家 · 江西占 5 位</div>
+    </div>
+    <div class="number-item">
+      <div class="num">994</div>
+      <div class="label">明代吉安府进士数（全国第一）</div>
+    </div>
+    <div class="number-item">
+      <div class="num">~30%</div>
+      <div class="label">宋代全国进士中江西籍占比</div>
+    </div>
+    <div class="number-item">
+      <div class="num">1,000</div>
+      <div class="label">景德镇得名沿用至今的年数</div>
+    </div>
+    <div class="number-item">
+      <div class="num">2</div>
+      <div class="label">赣州拥有长江与珠江<br>两条水系通道</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOUTH SHIFT ===== -->
+<section class="south-section">
+  <h2>一条江 · 一部中国经济南移史</h2>
+  <p>如果你从九江出发，沿着赣江南下，你走过的不是一条水路，而是一千年的时光：</p>
+  <p>在九江你看到的是魏晋时期中原人刚过长江的痕迹——白鹿洞的书声、东林寺的梵音、陶渊明的田园。</p>
+  <p>在南昌你看到的是隋唐大帝国经营天下的雄心——滕王高阁、八一起义、千年始终如一的省城地位。</p>
+  <p>在吉安和抚州你看到的是宋代文化最璀璨的瞬间——欧阳修、王安石、文天祥、晏殊——这些人出现在同一片土地上，在不到两个世纪里集体爆发，堪称中国文化史上的奇迹。</p>
+  <p>在赣州你看到的是历史的另一面——移民、矿产、贸易、革命——江西不再只是"文化输出者"，而是一个面向南方的门户和战场。</p>
+  <p>而景德镇是这条叙事里最特别的一个——它与赣江若即若离，却以一业之力把江西的名字写在了世界史上。</p>
+  <p style="text-align:center; font-family: 'Noto Serif SC', serif; font-size:1.2rem; color:#8b6914; margin-top:2.5rem; padding:1.5rem 0; border-top:1px solid rgba(139,105,20,0.2);">
+    一条赣江，四个时代。<br>
+    江西的开发史，就是中国经济文化重心持续南移的微缩版。
+  </p>
+  <p style="text-align:center; font-size:0.9rem; color:#5a4a32; margin-top:2rem;">
+    从魏晋到清末，从九江到赣州，从陶渊明到文天祥，从白鹿洞到景德镇——
+  </p>
+</section>
+
+<footer>
+  一条赣江 · 四个时代 ｜ 江西历史地理人文
+</footer>
+
+<script>
+  // Particles
+  (function() {
+    const container = document.getElementById('particles');
+    const count = 40;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.width = p.style.height = (2 + Math.random() * 3) + 'px';
+      p.style.animationDuration = (10 + Math.random() * 20) + 's';
+      p.style.animationDelay = (Math.random() * 20) + 's';
+      p.style.opacity = Math.random() * 0.4;
+      container.appendChild(p);
+    }
+  })();
+</script>
+</body>
+</html>
